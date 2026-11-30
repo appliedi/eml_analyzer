@@ -1,0 +1,18 @@
+# Local development only. Never point Easypanel or any server at this file.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.local.yml up
+#
+# Publishes ports on 127.0.0.1 so your machine can reach the stack. The base
+# docker-compose.yml publishes nothing because on Easypanel any published port
+# is reachable from the internet.
+services:
+  eml_analyzer:
+    ports:
+      - "127.0.0.1:${PORT:-8050}:8050"
+  redis:
+    ports:
+      - "127.0.0.1:${REDIS_PORT:-6379}:6379"
+      - "127.0.0.1:${REDIS_INSIGHT_PORT:-8001}:8001"
+  spamassassin:
+    ports:
+      - "127.0.0.1:${SPAMASSASSIN_PORT:-783}:783"

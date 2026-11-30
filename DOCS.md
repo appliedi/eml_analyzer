@@ -293,7 +293,7 @@ Docker Compose runs three services: the app (Gunicorn), Redis (with Redis Insigh
 ```bash
 git clone https://github.com/appliedi/eml_analyzer.git
 cd eml_analyzer
-docker compose up
+docker compose -f docker-compose.yml -f docker-compose.local.yml up
 ```
 
 The app is available at http://localhost:8050.
@@ -302,14 +302,14 @@ The app is available at http://localhost:8050.
 
 ```bash
 docker compose build --build-arg VITE_CLERK_PUBLISHABLE_KEY=pk_...
-docker compose up
+docker compose -f docker-compose.yml -f docker-compose.local.yml up
 ```
 
 **Frontend changes**: Docker caches the `COPY ./frontend` layer aggressively. After modifying frontend code, rebuild with `--no-cache`:
 
 ```bash
 docker compose build --no-cache
-docker compose up
+docker compose -f docker-compose.yml -f docker-compose.local.yml up
 ```
 
 **Port customization** via environment variables:

@@ -2,16 +2,18 @@ services:
   spamassassin:
     image: instantlinux/spamassassin:4.0.0-6
     platform: linux/x86_64
-    ports:
-      - ${SPAMASSASSIN_PORT:-783}:783
+    # No host ports: on Easypanel every published port is reachable from the
+    # internet. Services talk over the compose network. For local dev, use
+    # docker-compose.local.yml (publishes on 127.0.0.1 only).
+    expose:
+      - "783"
     restart: always
 
   redis:
     image: "redis/redis-stack:7.2.0-v8"
     restart: always
-    ports:
-      - ${REDIS_PORT:-6379}:6379
-      - ${REDIS_INSIGHT_PORT:-8001}:8001
+    expose:
+      - "6379"
     volumes:
       - redis-data:/data
 
@@ -21,13 +23,14 @@ services:
       dockerfile: app.Dockerfile
       args:
         VITE_CLERK_PUBLISHABLE_KEY: ${VITE_CLERK_PUBLISHABLE_KEY}
-    ports:
-      - ${PORT:-8050}:8050
+    # Easypanel's Traefik routes the domain to container port 8050.
+    expose:
+      - "8050"
     environment:
       - PORT=8050
       - SPAMASSASSIN_HOST=spamassassin
-      - SPAMASSASSIN_PORT=${SPAMASSASSIN_PORT:-783}
-      - REDIS_URL=redis://redis:${REDIS_PORT:-6379}
+      - SPAMASSASSIN_PORT=783
+      - REDIS_URL=redis://redis:6379
       - VIRUSTOTAL_API_KEY=${VIRUSTOTAL_API_KEY}
       - URLSCAN_API_KEY=${URLSCAN_API_KEY}
       - EMAIL_REP_API_KEY=${EMAIL_REP_API_KEY}

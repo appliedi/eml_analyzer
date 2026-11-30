@@ -31,7 +31,7 @@ EML Analyzer is a web application for analyzing EML and MSG email files. It extr
 ```bash
 git clone https://github.com/appliedi/eml_analyzer.git
 cd eml_analyzer
-docker compose up
+docker compose -f docker-compose.yml -f docker-compose.local.yml up
 ```
 
 The application runs at http://localhost:8050 with Redis caching and SpamAssassin.
